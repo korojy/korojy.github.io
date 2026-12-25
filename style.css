@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #15101f);
+  --ink: light-dark(#1b1429, #efeaff);
+  --soft: light-dark(#5b5369, #b3a9c9);
+  --rule: light-dark(#ddd7e8, #3a3150);
+  --field: light-dark(#cdbdff, #33245c);
+  --deep: light-dark(#1b1429, #221839);
+  --accent: light-dark(#d4301a, #ff7657);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-x: clip;
+}
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 750; line-height: 1.05; letter-spacing: -.02em; }
+h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+
+.band { padding: clamp(56px, 7vw, 104px) max(5vw, 20px); }
+.skip { position: absolute; left: -999px; z-index: 2; padding: 12px 16px; background: var(--bg); }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Hero */
+.hero { display: flex; flex-direction: column; min-height: min(100svh, 940px); }
+.upper { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--field); }
+.intro { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 12px 0 22px max(5vw, 20px); }
+.intro nav { display: flex; gap: 24px; }
+.intro nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; font-size: 16px; }
+.intro nav a:hover { text-decoration: underline; }
+h1 { font-size: clamp(48px, 7vw, 100px); font-weight: 800; line-height: .95; letter-spacing: -.04em; }
+.lede { margin-top: 20px; max-width: 31em; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; }
+.hint { max-width: 36em; font-size: 15px; line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.links a, .regimes button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+  border: 1.5px solid var(--ink); border-radius: 22px;
+  background: transparent; color: var(--ink);
+  font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.links a:hover, .regimes button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.links a:first-child, .regimes [aria-pressed=true] { background: var(--ink); color: var(--bg); }
+
+/* contain: size keeps a canvas from growing with its own drawing buffer */
+canvas { display: block; width: 100%; contain: size; }
+.plane { background: var(--field); cursor: crosshair; }
+#hero-plane { height: 100%; min-height: 340px; }
+#hero-line { height: clamp(170px, 26vh, 250px); border-top: 2px solid var(--ink); }
+.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 110px; border-block: 2px solid var(--ink); }
+.keys button { min-height: 60px; padding: 8px 8px 10px max(12px, 1.2vw); border: 0; background: var(--bg); color: var(--ink); font: inherit; font-size: 18px; font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer; }
+.keys button + button { border-left: 2px solid var(--ink); }
+.keys small { display: block; font-size: 15px; font-weight: 400; }
+.keys button:hover { background: color-mix(in srgb, var(--ink) 9%, var(--bg)); }
+.keys [aria-pressed=true], .keys [aria-pressed=true]:hover { background: var(--ink); color: var(--bg); }
+.keys button:focus-visible { outline-offset: -5px; }
+
+/* Experience */
+#experience > h2 { padding: clamp(56px, 7vw, 96px) max(5vw, 20px) 36px; }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 21vw, 290px); height: clamp(130px, 21vw, 290px); border-block: 2px solid var(--ink); }
+.strip canvas { height: 100%; }
+.strip .plane { border-left: 2px solid var(--ink); }
+.regimes { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px max(5vw, 20px) 0; }
+.regimes button { padding: 0 16px; font-size: 15px; }
+.body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px 32px; padding: 32px max(5vw, 20px) clamp(56px, 7vw, 96px); }
+.meta, .note { color: var(--soft); }
+.meta p:first-child { color: var(--ink); font-weight: 600; }
+#experience h3 { font-size: 25px; }
+#experience ul { margin-top: 14px; padding-left: 1.1em; max-width: 68ch; }
+#experience li + li { margin-top: 10px; }
+#experience li::marker { color: var(--accent); }
+
+/* Publications */
+#publications { background: var(--deep); color: #efeaff; }
+#publications ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; padding: 0; list-style: none; }
+#publications li { display: flex; flex-direction: column; gap: 14px; }
+#publications h3 { font-size: 23px; line-height: 1.22; text-wrap: pretty; }
+#publications p { font-size: 16px; color: #cfc5e6; }
+#publications b { color: #fff; font-weight: 650; }
+#publications .venue { color: #ff9a80; }
+
+/* Education and skills */
+#background { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+#background h2 { margin-bottom: 12px; }
+#background h3 { margin-top: 24px; }
+#background p { color: var(--soft); }
+
+footer { background: var(--field); }
+footer.band { padding-block: 48px; }
+footer p { font-size: clamp(20px, 2.2vw, 28px); font-weight: 650; line-height: 1.25; }
+
+footer .fine { margin-top: 20px; max-width: 44em; font-size: 15px; font-weight: 400; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  #publications ol { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .hero { min-height: 0; }
+  .upper, .body, #background { grid-template-columns: minmax(0, 1fr); }
+  .intro { padding-right: max(5vw, 20px); }
+  .intro nav { gap: 20px; }
+  #hero-plane { height: 78vw; }
+  .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .keys button { border-bottom: 2px solid var(--ink); }
+  .keys button:nth-child(odd) { border-left: 0; }
+  .keys #pause { grid-column: 1 / -1; min-height: 48px; border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #pause { display: none; } }

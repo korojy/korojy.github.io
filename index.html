@@ -1,1 +1,182 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Korojy, ML Engineer</title>
+<meta name="description" content="Ali Korojy is an ML engineer working on time series: traffic and ETA prediction at Neshan, and neural dynamics research at Mila before that.">
+<meta property="og:title" content="Ali Korojy, ML Engineer">
+<meta property="og:description" content="Traffic and ETA prediction at Neshan. Neural dynamics research at Mila before that.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://korojy.github.io/">
+<link rel="canonical" href="https://korojy.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#experience">Skip to content</a>
+
+<header class="hero">
+  <div class="upper">
+    <div class="intro">
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+      </nav>
+      <div>
+        <h1>Ali Korojy</h1>
+        <p class="lede">I’m an ML engineer who works on time series. At Neshan I build ETA and traffic prediction. Before that I modelled the dynamics of neural activity at Mila.</p>
+        <p class="links">
+          <a href="https://linkedin.com/in/ali-korojy">LinkedIn</a>
+          <a href="https://github.com/korojy">GitHub</a>
+        </p>
+      </div>
+      <p class="hint">The dot’s height draws the line below. Pick a signal to change the system behind it, or click the plane to knock it off course.</p>
+    </div>
+    <canvas id="hero-plane" class="plane" role="img" aria-label="Phase portrait of the system producing the signal below"></canvas>
+  </div>
+  <canvas id="hero-line" role="img" aria-label="A continuous signal that changes character from markets to power, neurons and traffic, then fans out into a forecast"></canvas>
+  <div class="keys" role="group" aria-label="Signals I have worked with">
+    <button type="button" data-kind="markets" aria-pressed="false">Markets <small>Polaris, 2021</small></button>
+    <button type="button" data-kind="power" aria-pressed="false">Power <small>IPPBX Lab, 2022</small></button>
+    <button type="button" data-kind="neurons" aria-pressed="false">Neurons <small>Mila, 2023 – 2025</small></button>
+    <button type="button" data-kind="traffic" aria-pressed="true">Traffic <small>Neshan, now</small></button>
+    <button type="button" id="pause">Pause</button>
+  </div>
+</header>
+
+<main>
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article id="neshan">
+      <div class="strip" data-kind="traffic"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" aria-hidden="true"></canvas></div>
+      <div class="body">
+      <div class="meta">
+        <p>Nov 2025 – present</p>
+        <p>Mashhad, Iran</p>
+      </div>
+      <div>
+        <h3>Data Scientist, Neshan Maps</h3>
+        <ul>
+          <li>Developed an ETA prediction model that improved internal ETA metrics by <strong>3% during rush hours</strong>.</li>
+          <li>Built the MLOps pipeline that serves, monitors and deploys the ETA model with <strong>MLflow</strong> and <strong>Evidently AI</strong>. It catches data drift early and cuts the manual work of retraining and versioning.</li>
+          <li>R&amp;D on <strong>time-dependent routing</strong> and traffic prediction: system architecture, routing-engine evaluation, and statistical validation against production baselines.</li>
+        </ul>
+      </div>
+      </div>
+    </article>
+
+    <article id="mila">
+      <div class="strip" data-kind="neurons"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" aria-hidden="true"></canvas></div>
+      <div class="regimes" role="group" aria-label="System shown for this job">
+        <button type="button" data-kind="neurons" aria-pressed="true">Spiking neuron</button>
+        <button type="button" data-kind="cycle" aria-pressed="false">RNN, limit cycle</button>
+        <button type="button" data-kind="bistable" aria-pressed="false">RNN, bistable</button>
+        <button type="button" data-kind="point" aria-pressed="false">RNN, fixed point</button>
+      </div>
+      <div class="body">
+      <div class="meta">
+        <p>Sep 2023 – Jun 2025</p>
+        <p>Montreal, Canada</p>
+      </div>
+      <div>
+        <h3>Graduate Researcher, SINTHLAB at Mila, the Quebec AI Institute</h3>
+        <ul>
+          <li>Developed <strong>hypernetworks that generate low-rank RNN weights</strong> to model neural activity as a latent dynamical system, and showed that the resulting dynamical regimes can be classified and interpreted.</li>
+          <li>Built a <strong>transformer-based variational autoencoder</strong> for behavioural phenotyping of transgenic mice from multivariate time series, informed by genomic profiles.</li>
+          <li>Applied manifold learning (UMAP, ISOMAP) to mouse visual cortex recordings, and constrained MLP and CNN representations to match the cortex’s geometry for neural discriminability studies.</li>
+        </ul>
+      </div>
+      </div>
+    </article>
+
+    <article id="power">
+      <div class="strip" data-kind="power"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" aria-hidden="true"></canvas></div>
+      <div class="body">
+      <div class="meta">
+        <p>Jul 2022 – Sep 2022</p>
+        <p>Mashhad, Iran</p>
+      </div>
+      <div>
+        <h3>ML Intern, IPPBX Lab at Ferdowsi University of Mashhad</h3>
+        <ul>
+          <li>Developed short-term <strong>power consumption forecasts</strong> (Bi-GRU) for the Khorasan Razavi Power Distribution Company, reaching an <strong>R² of 0.92</strong> and reducing operational cost.</li>
+          <li>Deployed the forecasting model as a RESTful web service with Python and FastAPI.</li>
+        </ul>
+      </div>
+      </div>
+    </article>
+
+    <article id="polaris">
+      <div class="strip" data-kind="markets"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" aria-hidden="true"></canvas></div>
+      <div class="body">
+      <div class="meta">
+        <p>Jan 2021 – Jun 2021</p>
+        <p>Mashhad, Iran</p>
+      </div>
+      <div>
+        <h3>Software Developer, Polaris</h3>
+        <p class="note">Startup building AI for financial services</p>
+        <ul>
+          <li>Designed and implemented a <strong>real-time data pipeline</strong> for crypto and forex markets with Apache Kafka and Go.</li>
+          <li>Enabled modular indicator computation and user-defined trading strategies through a microservices architecture.</li>
+        </ul>
+      </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="publications" class="band">
+    <h2>Publications</h2>
+    <ol>
+      <li>
+        <h3>JEDI: Jointly Embedded Inference of Neural Dynamics</h3>
+        <p><b>Ali Korojy</b>, <b>Anirudh Jamkhandi</b>, Olivier Codol, Guillaume Lajoie, Matthew G. Perich</p>
+        <p class="venue">In review</p>
+      </li>
+      <li>
+        <h3>Inferring dynamical features from neural data through joint learning of latent factors and weights</h3>
+        <p><b>Ali Korojy</b>, <b>Anirudh Jamkhandi</b>, Olivier Codol, Guillaume Lajoie, Matthew G. Perich</p>
+        <p class="venue">Poster, NeurIPS 2025 Workshop on Symmetry and Geometry in Neural Representations</p>
+      </li>
+      <li>
+        <h3>A transformer-based variational autoencoder for behavioral phenotyping</h3>
+        <p><b>Ali Korojy</b>, Stefan Lemke, Adam Hantman, Matthew G. Perich</p>
+        <p class="venue">Poster, 10th neuroscience student congress of Université de Montréal, 2024</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="background" class="band">
+    <div>
+      <h2>Education</h2>
+      <h3>M.Sc. in Neuroscience, AI specialization</h3>
+      <p>Mila / Université de Montréal, 2023 – 2025<br>Supervised by Prof. Matthew Perich</p>
+      <h3>B.Sc. in Computer Engineering</h3>
+      <p>Ferdowsi University of Mashhad, 2018 – 2023</p>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <h3>Languages</h3>
+      <p>Python, Go, C/C++</p>
+      <h3>Machine learning</h3>
+      <p>PyTorch, TensorFlow, scikit-learn, NumPy, pandas, Matplotlib, MLflow</p>
+      <h3>Tooling</h3>
+      <p>Linux, Git, Docker, Conda, Jupyter</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>The best way to reach me is on <a href="https://linkedin.com/in/ali-korojy">LinkedIn</a>.</p>
+  <p class="fine">The signals on this page come from small dynamical systems running in your browser, styled after the kinds of data I’ve worked with. They are not project data.</p>
+</footer>
+
+<script src="signal.js"></script>
+</body>
+</html>
