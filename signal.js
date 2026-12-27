@@ -217,7 +217,6 @@ export class Scene {
   }
 }
 
-readColours();
 let paused = false, last = 0;
 const scenes = new Map(); // element watched for visibility -> scene
 const visible = new Set();
@@ -245,11 +244,16 @@ pause.addEventListener('click', () => {
 
 const themed = [];
 export const onTheme = (draw) => themed.push(draw);
-dark.addEventListener('change', () => {
+const repaint = () => {
   readColours();
   scenes.forEach((s) => { s.field = s.old = null; s.draw(); });
   themed.forEach((draw) => draw());
-});
+};
+dark.addEventListener('change', repaint);
+addEventListener('load', repaint);
+// Safari can run this before style.css has arrived, when every colour still reads as black.
+const whenStyled = () => getComputedStyle(document.documentElement).getPropertyValue('--ink') ? repaint() : requestAnimationFrame(whenStyled);
+whenStyled();
 still.addEventListener('change', start);
 document.fonts?.ready.then(() => { scenes.forEach((s) => s.draw()); themed.forEach((draw) => draw()); });
 start();
@@ -268,6 +272,7 @@ export const spy = (bar, before = () => -1) => {
   };
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
+  onTheme(update);
   update();
   return update;
 };
