@@ -39,7 +39,7 @@
     <a href="#signals">Signals <small>Knock them off course</small></a>
     <a href="#network">Network <small>Wire two neurons</small></a>
     <a href="#forecast">Forecast <small>Beat a model</small></a>
-    <a href="#routes">Routes <small>Cross town at rush hour</small></a>
+    <a href="#routes">Routes <small>Time-dependent</small></a>
     <button type="button" id="pause">Pause</button>
   </nav>
 
@@ -101,15 +101,20 @@
 
   <section id="routes" class="toy night">
     <div class="head split">
-      <h2>Cross town at rush hour</h2>
-      <p>The quickest way from A to B depends on when you leave, because roads fill up while you’re driving on them. Move the time, drag A or B, or click a road to close it.</p>
+      <h2>Time-dependent routing</h2>
+      <p>Roads fill up and clear while you drive, so the best route depends on when you leave. One planner here knows how traffic changes. The other gives each road its average speed for the day. Race them, move the time, drag A or B, or click a road to close it.</p>
     </div>
-    <canvas id="map" role="img" aria-label="Map of an invented city with the quickest route from A to B"></canvas>
+    <canvas id="map" role="img" aria-label="Map of an invented city with two routes from A to B, one per planner"></canvas>
+    <dl class="planners">
+      <div><dt>Knows the time</dt><dd id="smart"></dd></div>
+      <div class="fixed"><dt>Ignores the time</dt><dd id="plain"></dd></div>
+    </dl>
     <div class="under">
       <p id="trip" role="status"></p>
-      <div class="pills"><button type="button" id="day" class="main">Run the day</button><button type="button" id="block">Block this route</button><button type="button" id="open">Reopen roads</button><button type="button" id="move">New trip</button></div>
+      <div class="pills"><button type="button" id="race" class="main">Race them</button><button type="button" id="day">Run the day</button><button type="button" id="block">Block this route</button><button type="button" id="open">Reopen roads</button><button type="button" id="move">New trip</button></div>
     </div>
     <div class="when">
+      <p>Trip time by departure</p>
       <canvas id="curve" aria-hidden="true"></canvas>
       <input id="leave" type="range" min="0" max="1435" step="5" value="1050" aria-label="Departure time">
       <div class="hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>

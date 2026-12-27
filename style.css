@@ -66,7 +66,7 @@ canvas { display: block; width: 100%; contain: size; }
 .bar > * { display: flex; flex-direction: column; justify-content: center; padding: 0 8px 0 max(12px, 1.2vw); border: 0; background: var(--bg); color: var(--ink); font: inherit; font-size: 18px; font-weight: 700; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer; }
 .bar > * + * { border-left: 2px solid var(--ink); }
 .bar > :first-child { padding-left: max(5vw, 20px); }
-.bar small { font-size: 15px; font-weight: 400; }
+.bar small { overflow: hidden; font-size: 15px; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
 .bar > :hover { background: color-mix(in srgb, var(--ink) 9%, var(--bg)); }
 .bar [aria-current], .bar [aria-current]:hover { background: var(--ink); color: var(--bg); }
 .bar > :focus-visible { outline-offset: -5px; }
