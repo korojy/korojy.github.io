@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play, Ali Korojy</title>
+<meta name="description" content="Small interactive systems by Ali Korojy: signals, a two-neuron network, a forecasting game and rush-hour routing.">
+<meta property="og:title" content="Play, Ali Korojy">
+<meta property="og:description" content="Signals, a two-neuron network, a forecasting game and rush-hour routing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://korojy.github.io/play.html">
+<link rel="canonical" href="https://korojy.github.io/play.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<a class="skip" href="#signals">Skip to content</a>
+
+<header class="intro play">
+  <nav class="top" aria-label="Sections">
+    <a href="./">Ali Korojy</a>
+    <a href="./#experience">Experience</a>
+    <a href="./#publications" class="wide">Publications</a>
+    <a href="./#background" class="wide">Background</a>
+    <a href="play.html" class="go" aria-current="page">Play</a>
+  </nav>
+  <div class="split">
+    <h1>Play</h1>
+    <p class="lede">Four small things to poke at, each borrowed from a kind of problem I’ve worked on. They all run in your browser, on made-up data.</p>
+  </div>
+</header>
+
+<main>
+  <nav class="bar" aria-label="Things to play with">
+    <a href="#signals">Signals <small>Knock them off course</small></a>
+    <a href="#network">Network <small>Wire two neurons</small></a>
+    <a href="#forecast">Forecast <small>Beat a model</small></a>
+    <a href="#routes">Routes <small>Cross town at rush hour</small></a>
+    <button type="button" id="pause">Pause</button>
+  </nav>
+
+  <section id="signals" class="toy">
+    <div class="head split">
+      <h2>Signals</h2>
+      <p>Every signal here is the height of a dot moving through a plane. The plane holds the rules and the line is what you’d record. Click a plane to throw the dot somewhere else.</p>
+    </div>
+    <div class="cap"><h3>Traffic</h3><p>Morning rush, evening rush, quiet night. Knock it away and it finds the daily loop again.</p></div>
+    <div class="strip" data-kind="traffic"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" role="img" aria-label="Phase portrait of a daily loop with two peaks"></canvas></div>
+    <div class="cap"><h3>Neurons</h3><p>A neuron model that charges slowly, then fires. A push can bring the next spike forward or hold it back.</p></div>
+    <div class="strip" data-kind="neurons"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" role="img" aria-label="Phase portrait of a spiking neuron"></canvas></div>
+    <div class="cap"><h3>Power</h3><p>Demand that rises and falls on a steady cycle.</p></div>
+    <div class="strip" data-kind="power"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" role="img" aria-label="Phase portrait of a smooth cycle"></canvas></div>
+    <div class="cap"><h3>Markets</h3><p>Two calm levels and a lot of noise. It sits near one, then jumps to the other without warning.</p></div>
+    <div class="strip" data-kind="markets"><canvas class="line" aria-hidden="true"></canvas><canvas class="plane" role="img" aria-label="Phase portrait of a noisy system with two resting levels"></canvas></div>
+  </section>
+
+  <section id="network" class="toy">
+    <div class="head split">
+      <h2>Wire two neurons</h2>
+      <p>Two neurons and four connections are enough for a network to settle, remember or oscillate. Change the weights and see which one you get.</p>
+    </div>
+    <div class="lab">
+      <div class="controls">
+        <div class="pills" role="group" aria-label="Examples">
+          <button type="button" data-w="1.8 -1.4 1.4 1.8">Oscillate</button>
+          <button type="button" data-w="0.6 0.4 0.4 1.8">Remember</button>
+          <button type="button" data-w="0.5 -0.8 0.8 0.5">Settle</button>
+          <button type="button" id="shuffle">Surprise me</button>
+        </div>
+        <label>A to itself <output></output><input type="range" min="-2" max="2" step="0.05" value="1.8"></label>
+        <label>B to A <output></output><input type="range" min="-2" max="2" step="0.05" value="-1.4"></label>
+        <label>A to B <output></output><input type="range" min="-2" max="2" step="0.05" value="1.4"></label>
+        <label>B to itself <output></output><input type="range" min="-2" max="2" step="0.05" value="1.8"></label>
+        <div class="verdict" role="status"><h3></h3><p></p></div>
+      </div>
+      <canvas class="plane" role="img" aria-label="Phase portrait of the two-neuron network"></canvas>
+    </div>
+    <canvas class="line" aria-hidden="true"></canvas>
+    <p class="key">Neuron A runs left to right and neuron B bottom to top. The line is neuron B. Filled circles are resting states, open circles push activity away.</p>
+  </section>
+
+  <section id="forecast" class="toy">
+    <div class="head split">
+      <h2>Beat the model</h2>
+      <div>
+        <p>Draw what you think happens next, then compare yourself with a small regression model that was fitted to the same history a moment ago.</p>
+        <div class="pills" role="group" aria-label="Series"></div>
+      </div>
+    </div>
+    <canvas id="chart" tabindex="0" role="application" aria-describedby="chart-help" aria-label="Forecast chart"></canvas>
+    <p id="chart-help" class="sr">Draw with a pointer over the right-hand area. With a keyboard, use the up and down arrows to set the level and the right and left arrows to move through time.</p>
+    <div class="under">
+      <p id="say" role="status"></p>
+      <div class="pills"><button type="button" id="reveal" class="main">Show what happened</button><button type="button" id="deal">New series</button></div>
+    </div>
+  </section>
+
+  <section id="routes" class="toy night">
+    <div class="head split">
+      <h2>Cross town at rush hour</h2>
+      <p>The quickest way from A to B depends on when you leave, because roads fill up while you’re driving on them. Move the time, drag A or B, or click a road to close it.</p>
+    </div>
+    <canvas id="map" role="img" aria-label="Map of an invented city with the quickest route from A to B"></canvas>
+    <div class="under">
+      <p id="trip" role="status"></p>
+      <div class="pills"><button type="button" id="day" class="main">Run the day</button><button type="button" id="block">Block this route</button><button type="button" id="open">Reopen roads</button><button type="button" id="move">New trip</button></div>
+    </div>
+    <div class="when">
+      <canvas id="curve" aria-hidden="true"></canvas>
+      <input id="leave" type="range" min="0" max="1435" step="5" value="1050" aria-label="Departure time">
+      <div class="hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>That’s all of them. The <a href="./#experience">real work</a> is on the main page.</p>
+</footer>
+
+<script type="module" src="play.js"></script>
+</body>
+</html>
